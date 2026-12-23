@@ -389,14 +389,15 @@
             object-fit: cover;
         }
 
-        .feature-detail-image.export-samples video {
-            width: 46%;
-            aspect-ratio: 9 / 16;
+        /* 動画は 9:16 だが、写真と同じ 3:4 の枠で下寄せに切って並べる */
+        .feature-detail-image.export-samples video,
+        .feature-detail-image.export-samples img {
+            width: 50%;
+            aspect-ratio: 3 / 4;
         }
 
-        .feature-detail-image.export-samples img {
-            width: 54%;
-            aspect-ratio: 3 / 4;
+        .feature-detail-image.export-samples video {
+            object-position: center bottom;
         }
 
         @media (max-width: 600px) {
