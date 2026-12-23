@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-ja="RunRun ランニングノート" data-en="RunRun - Running Note">RunRun ランニングノート</title>
-    <meta name="description" content="Apple Watch、Strava、Nike Run Clubで走るだけ。ヘルスケア経由で自動同期され、RunRunが美しく可視化します。">
+    <meta name="description" content="Apple Watch、Strava、Nike Run Clubなどで走った記録をヘルスケア経由で自動的に取得し、月ごと・年ごとに振り返れるランニング記録アプリ。無料・広告なし。">
     <meta property="og:title" content="RunRun ランニングノート">
     <meta property="og:description" content="今月どれだけ走った？いつものアプリで走って、RunRunで振り返ろう。">
     <meta property="og:image" content="assets/og-image.png">
     <meta property="og:image:width" content="1717">
     <meta property="og:image:height" content="916">
-    <meta property="og:image:alt" content="RunRun ランニングノート — 気軽に、楽しく、続けられる">
+    <meta property="og:image:alt" content="RunRun ランニングノート">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="assets/og-image.png">
     <link rel="icon" type="image/png" href="assets/logo.png">
@@ -403,11 +403,6 @@
             box-shadow: var(--shadow-light);
         }
 
-        .feature-icon {
-            font-size: 2.2rem;
-            margin-bottom: 16px;
-        }
-
         .feature h3 {
             font-size: 1.15rem;
             margin-bottom: 8px;
@@ -418,40 +413,39 @@
             color: var(--text-muted);
         }
 
-        /* Target Users */
-        .target {
+        /* FAQ */
+        .faq {
             max-width: 700px;
             margin: 0 auto;
             padding: 60px 20px;
         }
 
-        .target h2 {
+        .faq h2 {
             text-align: center;
             font-size: 1.5rem;
             margin-bottom: 32px;
         }
 
-        .target-list {
+        .faq-list {
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
 
-        .target-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
+        .faq-item {
             background: var(--card-bg);
             padding: 20px 24px;
             border-radius: 12px;
         }
 
-        .target-item .icon {
-            font-size: 1.5rem;
+        .faq-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
         }
 
-        .target-item p {
-            font-size: 1rem;
+        .faq-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
         }
 
         /* CTA */
@@ -584,8 +578,8 @@
             <div class="hero-overlay">
                 <p class="hero-overlay-tagline"
                    data-html
-                   data-ja="気軽に、楽しく、続けられる<br>あなたの毎日を、もっとアクティブに。"
-                   data-en="Effortless, fun, and lasting.<br>Make every day a little more active.">気軽に、楽しく、続けられる<br>あなたの毎日を、もっとアクティブに。</p>
+                   data-ja="いつものアプリで走って、<br>RunRunで振り返ろう。"
+                   data-en="Run with the app you already use.<br>Look back in RunRun.">いつものアプリで走って、<br>RunRunで振り返ろう。</p>
                 <div class="hero-overlay-lockup">
                     <picture>
                         <source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)">
@@ -594,8 +588,8 @@
                     <span class="hero-overlay-name">RunRun</span>
                 </div>
                 <p class="hero-overlay-subtitle"
-                   data-ja="あなたのランニングライフをサポートするアプリ"
-                   data-en="The app that supports your running life">あなたのランニングライフをサポートするアプリ</p>
+                   data-ja="ランニングの記録を月別に振り返るアプリ"
+                   data-en="See your running by the month">ランニングの記録を月別に振り返るアプリ</p>
             </div>
         </div>
         <a href="https://apps.apple.com/app/id6757327127">
@@ -613,8 +607,8 @@
         <h1 data-ja="RunRun ランニングノート" data-en="RunRun - Running Note">RunRun ランニングノート</h1>
         <p class="lead" data-ja="今月どれだけ走った？" data-en="How much did you run this month?">今月どれだけ走った？</p>
         <p class="body" data-html
-           data-ja="Apple Watch、Strava、Nike Run Clubなど、普段のアプリで走った記録を自動取得して、シンプルな画面で振り返ろう。<span class=&quot;highlight&quot;>もちろん広告なし。</span>"
-           data-en="Automatically syncs your runs from Apple Watch, Strava, Nike Run Club, and more. Reflect on your journey in a simple, clean interface. <span class=&quot;highlight&quot;>Completely ad-free.</span>">Apple Watch、Strava、Nike Run Clubなど、普段のアプリで走った記録を自動取得して、シンプルな画面で振り返ろう。<span class="highlight">もちろん広告なし。</span></p>
+           data-ja="Apple Watch、Strava、Nike Run Clubなど、普段のアプリで走った記録をヘルスケア経由で自動的に取得します。RunRunのシンプルな画面で振り返り、簡単に共有できます。<span class=&quot;highlight&quot;>無料で、広告は表示されません。</span>"
+           data-en="Automatically syncs your runs from Apple Watch, Strava, Nike Run Club and other apps via Apple Health. Review them on a simple screen and share them easily. <span class=&quot;highlight&quot;>Free, with no ads.</span>">Apple Watch、Strava、Nike Run Clubなど、普段のアプリで走った記録をヘルスケア経由で自動的に取得します。RunRunのシンプルな画面で振り返り、簡単に共有できます。<span class="highlight">無料で、広告は表示されません。</span></p>
     </section>
 
     <div class="screenshots-wrap">
@@ -652,13 +646,13 @@
     <section class="feature-detail alt">
         <div class="feature-detail-inner">
             <div class="feature-detail-text">
-                <h2 data-ja="記録を、美しく書き出し。" data-en="Export your runs, beautifully.">記録を、美しく書き出し。</h2>
+                <h2 data-ja="画像や動画で書き出す" data-en="Export as an image or video">画像や動画で書き出す</h2>
                 <p data-html
-                   data-ja="ランの記録を<span class=&quot;accent&quot;>画像や動画で書き出し</span>。HDR対応で、対応デバイスでは映える仕上がりに。"
-                   data-en="Export your runs as <span class=&quot;accent&quot;>stunning images or videos</span>. HDR-supported, so highlights truly glow on compatible devices.">ランの記録を<span class="accent">画像や動画で書き出し</span>。HDR対応で、対応デバイスでは映える仕上がりに。</p>
+                   data-ja="ランの記録を<span class=&quot;accent&quot;>画像や動画</span>に書き出せます。HDRに対応しているので、対応するディスプレイではより鮮やかに表示されます。"
+                   data-en="Export your run as an <span class=&quot;accent&quot;>image or video</span>. HDR is supported, so it looks brighter on HDR displays.">ランの記録を<span class="accent">画像や動画</span>に書き出せます。HDRに対応しているので、対応するディスプレイではより鮮やかに表示されます。</p>
                 <p data-html
-                   data-ja="背景はお気に入りの写真・動画から選択。<span class=&quot;accent&quot;>SNSへの共有もワンタップ</span>。"
-                   data-en="Pick any photo or video as the background. <span class=&quot;accent&quot;>One tap to share on social.</span>">背景はお気に入りの写真・動画から選択。<span class="accent">SNSへの共有もワンタップ</span>。</p>
+                   data-ja="背景にはお気に入りの写真や動画を使えます。<span class=&quot;accent&quot;>InstagramなどSNSへのシェアも簡単</span>です。"
+                   data-en="Use your favorite photo or video as the background. <span class=&quot;accent&quot;>Sharing to Instagram and other social media is easy.</span>">背景にはお気に入りの写真や動画を使えます。<span class="accent">InstagramなどSNSへのシェアも簡単</span>です。</p>
             </div>
             <div class="feature-detail-image">
                 <img src="assets/screenshot4.png" alt="ラン詳細"
@@ -672,13 +666,13 @@
     <section class="feature-detail">
         <div class="feature-detail-inner reversed">
             <div class="feature-detail-text">
-                <h2 data-ja="ペースで彩る、ルート。" data-en="Routes painted by pace.">ペースで彩る、ルート。</h2>
+                <h2 data-ja="ルートをペースで色分け" data-en="See your route colored by pace">ルートをペースで色分け</h2>
                 <p data-html
-                   data-ja="GPSルートを<span class=&quot;accent&quot;>ペースに応じたグラデーション</span>で表示。坂道や全力区間がひと目でわかる。"
-                   data-en="GPS routes rendered as a <span class=&quot;accent&quot;>pace-based gradient</span>. Climbs and all-out sections jump right out.">GPSルートを<span class="accent">ペースに応じたグラデーション</span>で表示。坂道や全力区間がひと目でわかる。</p>
+                   data-ja="GPSルートを<span class=&quot;accent&quot;>ペースに応じたグラデーション</span>で表示します。坂道や全力で走った区間がわかります。"
+                   data-en="GPS routes are shown as a <span class=&quot;accent&quot;>pace-based gradient</span>, so you can see the climbs and the sections where you went all out.">GPSルートを<span class="accent">ペースに応じたグラデーション</span>で表示します。坂道や全力で走った区間がわかります。</p>
                 <p data-html
-                   data-ja="走った場所の<span class=&quot;accent&quot;>地名</span>もタイムラインや詳細に表示。"
-                   data-en="<span class=&quot;accent&quot;>Place names</span> for your runs surface on the timeline and detail screens.">走った場所の<span class="accent">地名</span>もタイムラインや詳細に表示。</p>
+                   data-ja="走った場所の<span class=&quot;accent&quot;>地名</span>もタイムラインと詳細画面に表示します。"
+                   data-en="<span class=&quot;accent&quot;>Place names</span> are shown on the timeline and the detail screen.">走った場所の<span class="accent">地名</span>もタイムラインと詳細画面に表示します。</p>
             </div>
             <div class="feature-detail-image">
                 <img src="assets/screenshot5.png" alt="ルートマップ"
@@ -692,13 +686,13 @@
     <section class="feature-detail alt">
         <div class="feature-detail-inner">
             <div class="feature-detail-text">
-                <h2 data-ja="積み重なる、毎月・毎年。" data-en="Stack up, month after month.">積み重なる、毎月・毎年。</h2>
+                <h2 data-ja="月ごと・年ごとの距離を見る" data-en="See your distance by month and year">月ごと・年ごとの距離を見る</h2>
                 <p data-html
-                   data-ja="月ごと、年ごとに積み重なる記録。<span class=&quot;accent&quot;>自分の成長が、ひと目でわかる。</span>"
-                   data-en="Records that build up month by month, year by year. <span class=&quot;accent&quot;>Watch yourself grow at a glance.</span>">月ごと、年ごとに積み重なる記録。<span class="accent">自分の成長が、ひと目でわかる。</span></p>
+                   data-ja="月ごと・年ごとの走行距離を<span class=&quot;accent&quot;>グラフで確認</span>できます。過去の年とも見比べられます。"
+                   data-en="Check your monthly and yearly distance <span class=&quot;accent&quot;>on a graph</span>, and compare with past years.">月ごと・年ごとの走行距離を<span class="accent">グラフで確認</span>できます。過去の年とも見比べられます。</p>
                 <p data-html
-                   data-ja="目標距離を設定すれば、<span class=&quot;accent&quot;>達成率のグラフ</span>で習慣化をサポート。"
-                   data-en="Set a monthly or yearly goal and let the <span class=&quot;accent&quot;>progress chart</span> nudge you forward.">目標距離を設定すれば、<span class="accent">達成率のグラフ</span>で習慣化をサポート。</p>
+                   data-ja="月100km、年1,000kmなどの目標を設定すると、<span class=&quot;accent&quot;>達成率</span>が表示されます。"
+                   data-en="Set a goal like 100 km a month or 1,000 km a year, and your <span class=&quot;accent&quot;>progress</span> is shown.">月100km、年1,000kmなどの目標を設定すると、<span class="accent">達成率</span>が表示されます。</p>
             </div>
             <div class="feature-detail-image">
                 <img src="assets/screenshot2.png" alt="年間サマリー"
@@ -712,24 +706,20 @@
         <h2 data-ja="その他の機能" data-en="More features">その他の機能</h2>
         <div class="feature-grid">
             <div class="feature">
-                <div class="feature-icon">📅</div>
-                <h3 data-ja="カレンダー表示" data-en="Calendar View">カレンダー表示</h3>
-                <p data-ja="走った日をカレンダーで一目で把握。習慣化をサポートします。" data-en="See your running days on a calendar. Build your running habit.">走った日をカレンダーで一目で把握。習慣化をサポートします。</p>
+                <h3 data-ja="カレンダー表示" data-en="Calendar">カレンダー表示</h3>
+                <p data-ja="カレンダーで走った日を一目で把握できます。" data-en="See your running days at a glance on the calendar.">カレンダーで走った日を一目で把握できます。</p>
             </div>
             <div class="feature">
-                <div class="feature-icon">📱</div>
                 <h3 data-ja="ウィジェット" data-en="Widgets">ウィジェット</h3>
-                <p data-ja="ホーム画面で今月の進捗をいつでもチェックできます。" data-en="Check your monthly progress anytime from your home screen.">ホーム画面で今月の進捗をいつでもチェックできます。</p>
+                <p data-ja="ホーム画面ウィジェットで日々の進捗をチェックできます。" data-en="Track daily progress with home screen widgets.">ホーム画面ウィジェットで日々の進捗をチェックできます。</p>
             </div>
             <div class="feature">
-                <div class="feature-icon">👥</div>
-                <h3 data-ja="フレンドとシェア" data-en="Share with Friends">フレンドとシェア</h3>
-                <p data-ja="タイムラインで活動を共有。仲間と一緒にモチベーションアップ。" data-en="Share your activities on the timeline. Stay motivated together.">タイムラインで活動を共有。仲間と一緒にモチベーションアップ。</p>
+                <h3 data-ja="フレンド" data-en="Friends">フレンド</h3>
+                <p data-ja="フレンドとタイムラインで活動を共有できます。" data-en="Share activities with friends on the timeline.">フレンドとタイムラインで活動を共有できます。</p>
             </div>
             <div class="feature">
-                <div class="feature-icon">🏆</div>
                 <h3 data-ja="ランキング" data-en="Leaderboard">ランキング</h3>
-                <p data-ja="フレンドと月間走行距離を競い合おう。" data-en="Compete with friends on monthly running distance.">フレンドと月間走行距離を競い合おう。</p>
+                <p data-ja="月間ランキングでフレンドと競えます。" data-en="Compete with friends on the monthly ranking.">月間ランキングでフレンドと競えます。</p>
             </div>
         </div>
     </section>
@@ -748,27 +738,27 @@
         </div>
     </section>
 
-    <section class="target">
-        <h2 data-ja="こんな人におすすめ" data-en="Perfect for">こんな人におすすめ</h2>
-        <div class="target-list">
-            <div class="target-item">
-                <span class="icon">🏃</span>
-                <p data-ja="ランニングを習慣化したい方" data-en="Runners who want to build a consistent habit">ランニングを習慣化したい方</p>
+    <section class="faq">
+        <h2 data-ja="よくある質問" data-en="FAQ">よくある質問</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3 data-ja="無料で使えますか？" data-en="Is it free?">無料で使えますか？</h3>
+                <p data-ja="はい。すべての機能を無料で使えます。広告も表示されません。" data-en="Yes. Every feature is free, and there are no ads.">はい。すべての機能を無料で使えます。広告も表示されません。</p>
             </div>
-            <div class="target-item">
-                <span class="icon">📈</span>
-                <p data-ja="月間・年間の記録を振り返りたい方" data-en="Runners who want to reflect on monthly and yearly progress">月間・年間の記録を振り返りたい方</p>
+            <div class="faq-item">
+                <h3 data-ja="今使っている記録アプリはそのまま使えますか？" data-en="Can I keep using my current running app?">今使っている記録アプリはそのまま使えますか？</h3>
+                <p data-ja="使えます。Apple Watch、Strava、Nike Run Club、Garmin Connectなど、ヘルスケアに連携するアプリで記録したランをRunRunが読み込みます。" data-en="Yes. RunRun reads runs recorded by Apple Watch, Strava, Nike Run Club, Garmin Connect and any other app that syncs to Apple Health.">使えます。Apple Watch、Strava、Nike Run Club、Garmin Connectなど、ヘルスケアに連携するアプリで記録したランをRunRunが読み込みます。</p>
             </div>
-            <div class="target-item">
-                <span class="icon">❤️</span>
-                <p data-ja="お気に入りの記録アプリを変えたくない方" data-en="Runners who love their current tracking app">お気に入りの記録アプリを変えたくない方</p>
+            <div class="faq-item">
+                <h3 data-ja="過去のランも表示されますか？" data-en="Does it show my past runs?">過去のランも表示されますか？</h3>
+                <p data-ja="されます。ヘルスケアへのアクセスを許可すると、これまでに記録したランも読み込みます。" data-en="Yes. Once you allow access to Apple Health, runs you recorded before installing RunRun are loaded too.">されます。ヘルスケアへのアクセスを許可すると、これまでに記録したランも読み込みます。</p>
             </div>
         </div>
     </section>
 
     <section class="cta">
         <h2 data-ja="さあ、走り出そう" data-en="Ready to run?">さあ、走り出そう</h2>
-        <p data-ja="いつものアプリで走って、RunRunで振り返ろう。" data-en="Run with your favorite app, reflect with RunRun.">いつものアプリで走って、RunRunで振り返ろう。</p>
+        <p data-ja="App Storeから無料でダウンロードできます。" data-en="Free on the App Store.">App Storeから無料でダウンロードできます。</p>
         <a href="https://apps.apple.com/app/id6757327127">
             <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83"
                  alt="App Storeからダウンロード"
