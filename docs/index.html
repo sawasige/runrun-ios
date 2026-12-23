@@ -403,11 +403,6 @@
             box-shadow: var(--shadow-light);
         }
 
-        .feature-icon {
-            font-size: 2.2rem;
-            margin-bottom: 16px;
-        }
-
         .feature h3 {
             font-size: 1.15rem;
             margin-bottom: 8px;
@@ -418,40 +413,39 @@
             color: var(--text-muted);
         }
 
-        /* Target Users */
-        .target {
+        /* FAQ */
+        .faq {
             max-width: 700px;
             margin: 0 auto;
             padding: 60px 20px;
         }
 
-        .target h2 {
+        .faq h2 {
             text-align: center;
             font-size: 1.5rem;
             margin-bottom: 32px;
         }
 
-        .target-list {
+        .faq-list {
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
 
-        .target-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
+        .faq-item {
             background: var(--card-bg);
             padding: 20px 24px;
             border-radius: 12px;
         }
 
-        .target-item .icon {
-            font-size: 1.5rem;
+        .faq-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
         }
 
-        .target-item p {
-            font-size: 1rem;
+        .faq-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
         }
 
         /* CTA */
@@ -652,7 +646,7 @@
     <section class="feature-detail alt">
         <div class="feature-detail-inner">
             <div class="feature-detail-text">
-                <h2 data-ja="画像や動画で書き出し" data-en="Export as image or video">画像や動画で書き出し</h2>
+                <h2 data-ja="画像や動画で書き出す" data-en="Export as an image or video">画像や動画で書き出す</h2>
                 <p data-html
                    data-ja="ランの記録を<span class=&quot;accent&quot;>画像や動画</span>に書き出せます。HDRに対応しているので、対応するディスプレイではより鮮やかに表示されます。"
                    data-en="Export your run as an <span class=&quot;accent&quot;>image or video</span>. HDR is supported, so it looks brighter on HDR displays.">ランの記録を<span class="accent">画像や動画</span>に書き出せます。HDRに対応しているので、対応するディスプレイではより鮮やかに表示されます。</p>
@@ -672,7 +666,7 @@
     <section class="feature-detail">
         <div class="feature-detail-inner reversed">
             <div class="feature-detail-text">
-                <h2 data-ja="ペースで色が変わるルート" data-en="Routes colored by pace">ペースで色が変わるルート</h2>
+                <h2 data-ja="ルートをペースで色分け" data-en="See your route colored by pace">ルートをペースで色分け</h2>
                 <p data-html
                    data-ja="GPSルートを<span class=&quot;accent&quot;>ペースに応じたグラデーション</span>で表示します。坂道や全力で走った区間がわかります。"
                    data-en="GPS routes are shown as a <span class=&quot;accent&quot;>pace-based gradient</span>, so you can see the climbs and the sections where you went all out.">GPSルートを<span class="accent">ペースに応じたグラデーション</span>で表示します。坂道や全力で走った区間がわかります。</p>
@@ -692,13 +686,13 @@
     <section class="feature-detail alt">
         <div class="feature-detail-inner">
             <div class="feature-detail-text">
-                <h2 data-ja="月ごと・年ごとの走行距離" data-en="Monthly and yearly distance">月ごと・年ごとの走行距離</h2>
+                <h2 data-ja="月ごと・年ごとの距離を見る" data-en="See your distance by month and year">月ごと・年ごとの距離を見る</h2>
                 <p data-html
                    data-ja="月ごと・年ごとの走行距離を<span class=&quot;accent&quot;>グラフで確認</span>できます。過去の年とも見比べられます。"
                    data-en="Check your monthly and yearly distance <span class=&quot;accent&quot;>on a graph</span>, and compare with past years.">月ごと・年ごとの走行距離を<span class="accent">グラフで確認</span>できます。過去の年とも見比べられます。</p>
                 <p data-html
-                   data-ja="月や年の目標距離を設定すると、<span class=&quot;accent&quot;>達成率</span>が表示されます。"
-                   data-en="Set a monthly or yearly target distance and your <span class=&quot;accent&quot;>progress</span> is shown.">月や年の目標距離を設定すると、<span class="accent">達成率</span>が表示されます。</p>
+                   data-ja="月100km、年1,000kmなどの目標を設定すると、<span class=&quot;accent&quot;>達成率</span>が表示されます。"
+                   data-en="Set a goal like 100 km a month or 1,000 km a year, and your <span class=&quot;accent&quot;>progress</span> is shown.">月100km、年1,000kmなどの目標を設定すると、<span class="accent">達成率</span>が表示されます。</p>
             </div>
             <div class="feature-detail-image">
                 <img src="assets/screenshot2.png" alt="年間サマリー"
@@ -744,17 +738,20 @@
         </div>
     </section>
 
-    <section class="target">
-        <h2 data-ja="こんな人におすすめ" data-en="Perfect for">こんな人におすすめ</h2>
-        <div class="target-list">
-            <div class="target-item">
-                <p data-ja="ランニングを習慣化したい方" data-en="Runners who want to build a consistent habit">ランニングを習慣化したい方</p>
+    <section class="faq">
+        <h2 data-ja="よくある質問" data-en="FAQ">よくある質問</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3 data-ja="無料で使えますか？" data-en="Is it free?">無料で使えますか？</h3>
+                <p data-ja="はい。すべての機能を無料で使えます。広告も表示されません。" data-en="Yes. Every feature is free, and there are no ads.">はい。すべての機能を無料で使えます。広告も表示されません。</p>
             </div>
-            <div class="target-item">
-                <p data-ja="月間・年間の記録を振り返りたい方" data-en="Runners who want to reflect on monthly and yearly progress">月間・年間の記録を振り返りたい方</p>
+            <div class="faq-item">
+                <h3 data-ja="今使っている記録アプリはそのまま使えますか？" data-en="Can I keep using my current running app?">今使っている記録アプリはそのまま使えますか？</h3>
+                <p data-ja="使えます。Apple Watch、Strava、Nike Run Club、Garmin Connectなど、ヘルスケアに連携するアプリで記録したランをRunRunが読み込みます。" data-en="Yes. RunRun reads runs recorded by Apple Watch, Strava, Nike Run Club, Garmin Connect and any other app that syncs to Apple Health.">使えます。Apple Watch、Strava、Nike Run Club、Garmin Connectなど、ヘルスケアに連携するアプリで記録したランをRunRunが読み込みます。</p>
             </div>
-            <div class="target-item">
-                <p data-ja="お気に入りの記録アプリを変えたくない方" data-en="Runners who love their current tracking app">お気に入りの記録アプリを変えたくない方</p>
+            <div class="faq-item">
+                <h3 data-ja="過去のランも表示されますか？" data-en="Does it show my past runs?">過去のランも表示されますか？</h3>
+                <p data-ja="されます。ヘルスケアへのアクセスを許可すると、これまでに記録したランも読み込みます。" data-en="Yes. Once you allow access to Apple Health, runs you recorded before installing RunRun are loaded too.">されます。ヘルスケアへのアクセスを許可すると、これまでに記録したランも読み込みます。</p>
             </div>
         </div>
     </section>
