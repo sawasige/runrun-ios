@@ -30,6 +30,7 @@
             --text: #1a1a1a;
             --text-muted: #666;
             --card-bg: #fff;
+            --alt-bg: #FFF6F2;
             --pill-bg: var(--bg);
             --heading: #1a1a1a;
             --footer-bg: #1a1a1a;
@@ -50,6 +51,7 @@
                 --text: #f2f2f5;
                 --text-muted: #a1a1a8;
                 --card-bg: #1a1a1d;
+                --alt-bg: #1c1513;
                 --pill-bg: #2a2a2e;
                 --heading: #f2f2f5;
                 --footer-bg: #050506;
@@ -70,25 +72,32 @@
         /* Hero */
         .hero {
             text-align: center;
-            padding: 40px 20px 60px;
-            background: linear-gradient(180deg, var(--bg-gradient-top) 0%, var(--bg) 100%);
         }
 
         .hero-banner {
             position: relative;
-            max-width: 900px;
-            margin: 0 auto 32px;
-            aspect-ratio: 1729 / 910;
-            border-radius: 16px;
+            min-height: clamp(560px, 82vh, 860px);
             overflow: hidden;
-            box-shadow: var(--shadow-strong);
+            background: #1a1a1a;
         }
 
         .hero-banner > img {
-            display: block;
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: 35% center;
+        }
+
+        /* 文字を読みやすくするための暗め */
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.45) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%);
         }
 
         .hero-overlay {
@@ -97,38 +106,40 @@
             right: 0;
             bottom: 0;
             width: 56%;
+            z-index: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: clamp(8px, 1.5vw, 16px);
-            padding: 4%;
+            gap: clamp(16px, 2.4vw, 28px);
+            padding: 6% 5%;
             color: white;
             text-align: center;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
         }
 
         .hero-overlay-tagline {
-            font-size: clamp(0.75rem, 1.4vw, 1.1rem);
-            font-weight: 500;
-            line-height: 1.5;
+            font-size: clamp(1.35rem, 2.6vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
         }
 
         .hero-overlay-lockup {
             display: flex;
             align-items: center;
-            gap: clamp(8px, 1.5vw, 18px);
+            gap: clamp(12px, 2vw, 24px);
         }
 
         .hero-overlay-icon {
-            width: clamp(40px, 7vw, 88px);
-            height: clamp(40px, 7vw, 88px);
-            border-radius: clamp(8px, 1.4vw, 20px);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            width: clamp(56px, 8vw, 112px);
+            height: clamp(56px, 8vw, 112px);
+            border-radius: clamp(12px, 1.8vw, 26px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
         }
 
         .hero-overlay-name {
-            font-size: clamp(2rem, 6.5vw, 4.5rem);
+            font-size: clamp(2.8rem, 8vw, 6rem);
             font-weight: 800;
             letter-spacing: -0.02em;
             color: white;
@@ -136,9 +147,35 @@
         }
 
         .hero-overlay-subtitle {
-            font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
             font-weight: 500;
-            line-height: 1.4;
+            line-height: 1.5;
+        }
+
+        .hero-overlay .app-store-badge {
+            height: clamp(48px, 5vw, 60px);
+            margin-top: 8px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+        }
+
+        @media (max-width: 760px) {
+            .hero-banner {
+                min-height: clamp(520px, 88vh, 760px);
+            }
+
+            .hero-banner > img {
+                object-position: 30% center;
+            }
+
+            .hero-banner::after {
+                background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,0.65) 100%);
+            }
+
+            .hero-overlay {
+                width: 100%;
+                justify-content: flex-end;
+                padding: 24px 20px 44px;
+            }
         }
 
         .visually-hidden {
@@ -267,11 +304,20 @@
 
         /* Feature detail */
         .feature-detail {
-            padding: 60px 20px;
+            padding: 80px 20px;
         }
 
         .feature-detail.alt {
-            background: var(--card-bg);
+            background: var(--alt-bg);
+        }
+
+        .feature-detail .eyebrow {
+            display: block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 10px;
         }
 
         .feature-detail-inner {
@@ -291,9 +337,11 @@
         }
 
         .feature-detail-text h2 {
-            font-size: 1.8rem;
-            margin-bottom: 16px;
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 20px;
             color: var(--heading);
+            letter-spacing: -0.01em;
         }
 
         .feature-detail-text p {
@@ -309,13 +357,17 @@
         }
 
         .feature-detail-image {
-            flex: 0 0 260px;
+            flex: 0 0 280px;
         }
 
+        /* 素のスクショに端末風の枠をつける */
         .feature-detail-image img {
+            display: block;
             width: 100%;
-            border-radius: 16px;
-            box-shadow: var(--shadow-medium);
+            border-radius: 40px;
+            border: 7px solid #111;
+            background: #111;
+            box-shadow: var(--shadow-strong);
             cursor: zoom-in;
         }
 
@@ -381,31 +433,48 @@
         .features {
             max-width: 900px;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 80px 20px;
         }
 
         .features h2 {
             text-align: center;
-            font-size: 1.8rem;
-            margin-bottom: 48px;
+            font-size: 2rem;
+            margin-bottom: 40px;
         }
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .feature {
             background: var(--card-bg);
-            padding: 28px;
             border-radius: 16px;
             box-shadow: var(--shadow-light);
+            overflow: hidden;
+        }
+
+        .feature img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .feature-body {
+            padding: 20px 24px 24px;
         }
 
         .feature h3 {
             font-size: 1.15rem;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .feature p {
@@ -422,7 +491,7 @@
 
         .faq h2 {
             text-align: center;
-            font-size: 1.5rem;
+            font-size: 2rem;
             margin-bottom: 32px;
         }
 
@@ -456,7 +525,7 @@
         }
 
         .cta h2 {
-            font-size: 1.8rem;
+            font-size: 2.4rem;
             margin-bottom: 12px;
         }
 
@@ -590,17 +659,17 @@
                 <p class="hero-overlay-subtitle"
                    data-ja="ランニングの記録を月別に振り返るアプリ"
                    data-en="See your running by the month">ランニングの記録を月別に振り返るアプリ</p>
+                <a href="https://apps.apple.com/app/id6757327127">
+                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83"
+                         alt="App Storeからダウンロード"
+                         class="app-store-badge"
+                         data-src-ja="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83"
+                         data-src-en="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+                         data-alt-ja="App Storeからダウンロード"
+                         data-alt-en="Download on the App Store">
+                </a>
             </div>
         </div>
-        <a href="https://apps.apple.com/app/id6757327127">
-            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83"
-                 alt="App Storeからダウンロード"
-                 class="app-store-badge"
-                 data-src-ja="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83"
-                 data-src-en="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-                 data-alt-ja="App Storeからダウンロード"
-                 data-alt-en="Download on the App Store">
-        </a>
     </section>
 
     <section class="brand-intro">
@@ -646,6 +715,7 @@
     <section class="feature-detail alt">
         <div class="feature-detail-inner">
             <div class="feature-detail-text">
+                <span class="eyebrow">01</span>
                 <h2 data-ja="画像や動画で書き出す" data-en="Export as an image or video">画像や動画で書き出す</h2>
                 <p data-html
                    data-ja="ランの記録を<span class=&quot;accent&quot;>画像や動画</span>に書き出せます。HDRに対応しているので、対応するディスプレイではより鮮やかに表示されます。"
@@ -655,9 +725,9 @@
                    data-en="Use your favorite photo or video as the background. <span class=&quot;accent&quot;>Sharing to Instagram and other social media is easy.</span>">背景にはお気に入りの写真や動画を使えます。<span class="accent">InstagramなどSNSへのシェアも簡単</span>です。</p>
             </div>
             <div class="feature-detail-image">
-                <img src="assets/screenshot4.png" alt="ラン詳細"
+                <img src="assets/detail-run.png" alt="ラン詳細"
                      data-alt-ja="ラン詳細" data-alt-en="Run Detail"
-                     data-src-ja="assets/screenshot4.png" data-src-en="en/assets/screenshot4.png">
+                     data-src-ja="assets/detail-run.png" data-src-en="en/assets/detail-run.png">
             </div>
         </div>
     </section>
@@ -666,6 +736,7 @@
     <section class="feature-detail">
         <div class="feature-detail-inner reversed">
             <div class="feature-detail-text">
+                <span class="eyebrow">02</span>
                 <h2 data-ja="ルートをペースで色分け" data-en="See your route colored by pace">ルートをペースで色分け</h2>
                 <p data-html
                    data-ja="GPSルートを<span class=&quot;accent&quot;>ペースに応じたグラデーション</span>で表示します。坂道や全力で走った区間がわかります。"
@@ -675,9 +746,9 @@
                    data-en="<span class=&quot;accent&quot;>Place names</span> are shown on the timeline and the detail screen.">走った場所の<span class="accent">地名</span>もタイムラインと詳細画面に表示します。</p>
             </div>
             <div class="feature-detail-image">
-                <img src="assets/screenshot5.png" alt="ルートマップ"
+                <img src="assets/detail-map.png" alt="ルートマップ"
                      data-alt-ja="ルートマップ" data-alt-en="Route Map"
-                     data-src-ja="assets/screenshot5.png" data-src-en="en/assets/screenshot5.png">
+                     data-src-ja="assets/detail-map.png" data-src-en="en/assets/detail-map.png">
             </div>
         </div>
     </section>
@@ -686,6 +757,7 @@
     <section class="feature-detail alt">
         <div class="feature-detail-inner">
             <div class="feature-detail-text">
+                <span class="eyebrow">03</span>
                 <h2 data-ja="月ごと・年ごとの距離を見る" data-en="See your distance by month and year">月ごと・年ごとの距離を見る</h2>
                 <p data-html
                    data-ja="月ごと・年ごとの走行距離を<span class=&quot;accent&quot;>グラフで確認</span>できます。過去の年とも見比べられます。"
@@ -695,9 +767,9 @@
                    data-en="Set a goal like 100 km a month or 1,000 km a year, and your <span class=&quot;accent&quot;>progress</span> is shown.">月100km、年1,000kmなどの目標を設定すると、<span class="accent">達成率</span>が表示されます。</p>
             </div>
             <div class="feature-detail-image">
-                <img src="assets/screenshot2.png" alt="年間サマリー"
+                <img src="assets/detail-year.png" alt="年間サマリー"
                      data-alt-ja="年間サマリー" data-alt-en="Year Summary"
-                     data-src-ja="assets/screenshot2.png" data-src-en="en/assets/screenshot2.png">
+                     data-src-ja="assets/detail-year.png" data-src-en="en/assets/detail-year.png">
             </div>
         </div>
     </section>
@@ -706,20 +778,40 @@
         <h2 data-ja="その他の機能" data-en="More features">その他の機能</h2>
         <div class="feature-grid">
             <div class="feature">
-                <h3 data-ja="カレンダー表示" data-en="Calendar">カレンダー表示</h3>
-                <p data-ja="カレンダーで走った日を一目で把握できます。" data-en="See your running days at a glance on the calendar.">カレンダーで走った日を一目で把握できます。</p>
+                <img src="assets/card-calendar.png" alt="カレンダーウィジェット"
+                     data-alt-ja="カレンダーウィジェット" data-alt-en="Calendar widget"
+                     data-src-ja="assets/card-calendar.png" data-src-en="en/assets/card-calendar.png">
+                <div class="feature-body">
+                    <h3 data-ja="カレンダー表示" data-en="Calendar">カレンダー表示</h3>
+                    <p data-ja="カレンダーで走った日を一目で把握できます。" data-en="See your running days at a glance on the calendar.">カレンダーで走った日を一目で把握できます。</p>
+                </div>
             </div>
             <div class="feature">
-                <h3 data-ja="ウィジェット" data-en="Widgets">ウィジェット</h3>
-                <p data-ja="ホーム画面ウィジェットで日々の進捗をチェックできます。" data-en="Track daily progress with home screen widgets.">ホーム画面ウィジェットで日々の進捗をチェックできます。</p>
+                <img src="assets/card-widget.png" alt="距離の推移ウィジェット"
+                     data-alt-ja="距離の推移ウィジェット" data-alt-en="Distance widget"
+                     data-src-ja="assets/card-widget.png" data-src-en="en/assets/card-widget.png">
+                <div class="feature-body">
+                    <h3 data-ja="ウィジェット" data-en="Widgets">ウィジェット</h3>
+                    <p data-ja="ホーム画面ウィジェットで日々の進捗をチェックできます。" data-en="Track daily progress with home screen widgets.">ホーム画面ウィジェットで日々の進捗をチェックできます。</p>
+                </div>
             </div>
             <div class="feature">
-                <h3 data-ja="フレンド" data-en="Friends">フレンド</h3>
-                <p data-ja="フレンドとタイムラインで活動を共有できます。" data-en="Share activities with friends on the timeline.">フレンドとタイムラインで活動を共有できます。</p>
+                <img src="assets/card-friends.png" alt="タイムライン"
+                     data-alt-ja="タイムライン" data-alt-en="Timeline"
+                     data-src-ja="assets/card-friends.png" data-src-en="en/assets/card-friends.png">
+                <div class="feature-body">
+                    <h3 data-ja="フレンド" data-en="Friends">フレンド</h3>
+                    <p data-ja="フレンドとタイムラインで活動を共有できます。" data-en="Share activities with friends on the timeline.">フレンドとタイムラインで活動を共有できます。</p>
+                </div>
             </div>
             <div class="feature">
-                <h3 data-ja="ランキング" data-en="Leaderboard">ランキング</h3>
-                <p data-ja="月間ランキングでフレンドと競えます。" data-en="Compete with friends on the monthly ranking.">月間ランキングでフレンドと競えます。</p>
+                <img src="assets/card-ranking.png" alt="ランキング"
+                     data-alt-ja="ランキング" data-alt-en="Leaderboard"
+                     data-src-ja="assets/card-ranking.png" data-src-en="en/assets/card-ranking.png">
+                <div class="feature-body">
+                    <h3 data-ja="ランキング" data-en="Leaderboard">ランキング</h3>
+                    <p data-ja="月間ランキングでフレンドと競えます。" data-en="Compete with friends on the monthly ranking.">月間ランキングでフレンドと競えます。</p>
+                </div>
             </div>
         </div>
     </section>
