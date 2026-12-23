@@ -371,6 +371,34 @@
             cursor: zoom-in;
         }
 
+        /* 実際に書き出した動画と写真を並べる */
+        .feature-detail-image.export-samples {
+            flex: 0 0 440px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feature-detail-image.export-samples video,
+        .feature-detail-image.export-samples img {
+            display: block;
+            border: 0;
+            border-radius: 16px;
+            background: none;
+            box-shadow: var(--shadow-strong);
+            object-fit: cover;
+        }
+
+        .feature-detail-image.export-samples video {
+            width: 46%;
+            aspect-ratio: 9 / 16;
+        }
+
+        .feature-detail-image.export-samples img {
+            width: 54%;
+            aspect-ratio: 3 / 4;
+        }
+
         @media (max-width: 600px) {
             .feature-detail-inner,
             .feature-detail-inner.reversed {
@@ -384,6 +412,10 @@
                 width: 100%;
                 max-width: 240px;
                 margin: 0 auto;
+            }
+
+            .feature-detail-image.export-samples {
+                max-width: 100%;
             }
 
             .feature-detail {
@@ -724,10 +756,13 @@
                    data-ja="背景にはお気に入りの写真や動画を使えます。<span class=&quot;accent&quot;>InstagramなどSNSへのシェアも簡単</span>です。"
                    data-en="Use your favorite photo or video as the background. <span class=&quot;accent&quot;>Sharing to Instagram and other social media is easy.</span>">背景にはお気に入りの写真や動画を使えます。<span class="accent">InstagramなどSNSへのシェアも簡単</span>です。</p>
             </div>
-            <div class="feature-detail-image">
-                <img src="assets/detail-run.png" alt="ラン詳細"
-                     data-alt-ja="ラン詳細" data-alt-en="Run Detail"
-                     data-src-ja="assets/detail-run.png" data-src-en="en/assets/detail-run.png">
+            <div class="feature-detail-image export-samples">
+                <video src="assets/share-video.mp4" poster="assets/share-video-poster.jpg"
+                       autoplay muted loop playsinline
+                       aria-label="書き出した動画の例"
+                       data-aria-label-ja="書き出した動画の例" data-aria-label-en="Example of an exported video"></video>
+                <img src="assets/share-photo.jpg" alt="書き出した画像の例"
+                     data-alt-ja="書き出した画像の例" data-alt-en="Example of an exported image">
             </div>
         </div>
     </section>
